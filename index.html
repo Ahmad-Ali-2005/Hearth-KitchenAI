@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hearth — Prompt Recipe & Kitchen Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">🍲</div>
+      <h1>Hearth</h1>
+      <p class="tag">Personalized recipes & kitchen management</p>
+    </div>
+    <nav class="top-nav">
+      <button class="btn ghost" onclick="scrollToPrompt()">New Prompt</button>
+      <button class="btn" id="logoutBtn" onclick="logout()" style="display:none;">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <section class="profile card">
+        <img class="avatar" id="userAvatar" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&q=60&auto=format&fit=crop" alt="User avatar">
+        <div class="profile-info">
+          <h2 id="userName">Loading...</h2>
+          <p class="meta" id="userMeta">Loading profile...</p>
+          <div class="stats">
+            <div><strong id="recipeCount">0</strong><span>recipes</span></div>
+            <div><strong id="savedCount">0</strong><span>saved</span></div>
+            <div><strong id="monthlyBudget">$0</strong><span>monthly budget</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="conversation card">
+        <h3>Conversation History</h3>
+        <ul class="history-list" id="historyList">
+          <li>
+            <div class="h-title">No conversations yet</div>
+            <div class="h-sub">Start by generating a recipe!</div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card suggestions">
+        <h3>Quick Prompts</h3>
+        <div class="chips">
+          <button class="chip">15-min dinner</button>
+          <button class="chip">Budget under $10</button>
+          <button class="chip">Use mushrooms</button>
+          <button class="chip">Beginner-friendly</button>
+        </div>
+      </section>
+
+
+    </aside>
+
+    <section class="main-area">
+      <div class="prompt-bar card">
+        <form id="promptForm">
+          <label for="promptInput" class="sr-only">Describe what you'd like</label>
+          <input id="promptInput" name="prompt" placeholder="Tell me what you have, how much time, budget, taste..." />
+          <button class="btn primary" type="submit">Generate</button>
+        </form>
+        <p class="hint">Tip: include ingredients, time and budget for best results.</p>
+      </div>
+
+      <div class="gallery">
+        <h2>Inspiration</h2>
+        <div class="cards">
+          <article class="food-card card">
+            <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=800&q=60&auto=format&fit=crop" alt="Roast chicken">
+            <div class="card-body">
+              <h4>Comfort Roast Chicken</h4>
+              <p class="prompt-suggestion">"roast chicken · 90 mins · moderate budget · serves 4"</p>
+              <div class="actions">
+                <button class="btn ghost">Use Prompt</button>
+                <button class="btn">Save</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="food-card card">
+            <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?w=800&q=60&auto=format&fit=crop" alt="Pasta">
+            <div class="card-body">
+              <h4>15-min Lemon Pasta</h4>
+              <p class="prompt-suggestion">"pasta, lemon, 15 mins, low-cost, beginner"</p>
+              <div class="actions">
+                <button class="btn ghost">Use Prompt</button>
+                <button class="btn">Save</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="food-card card">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=60&auto=format&fit=crop" alt="Stew">
+            <div class="card-body">
+              <h4>Vegetable Stew</h4>
+              <p class="prompt-suggestion">"slow simmer · budget-friendly · vegan"</p>
+              <div class="actions">
+                <button class="btn ghost">Use Prompt</button>
+                <button class="btn">Save</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <section class="kitchen-management card">
+        <h3>Kitchen Overview</h3>
+        <div class="inventory" id="kitchenInventory">
+          <div class="item">
+            <div class="name">No items yet</div>
+            <div class="meta">Add items through the admin panel</div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© 2025 Hearth — made for cozy meals</small>
+  </footer>
+
+</body>
+</html>
